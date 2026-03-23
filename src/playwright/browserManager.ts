@@ -80,6 +80,15 @@ export class BrowserManager {
     return { sessionId: session.id };
   }
 
+  async listSessions(): Promise<{ sessions: { sessionId: string; createdAt: string; updatedAt: string }[] }> {
+    const sessions = this.sessions.listSessions().map((session) => ({
+      sessionId: session.id,
+      createdAt: new Date(session.createdAt).toISOString(),
+      updatedAt: new Date(session.updatedAt).toISOString()
+    }));
+    return { sessions };
+  }
+
   async navigate(
     sessionId: string,
     url: string,

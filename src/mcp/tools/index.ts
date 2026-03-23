@@ -81,6 +81,15 @@ export const createTools = (browserManager: BrowserManager): ToolDefinition[] =>
       }
     },
     {
+      name: "browser_session_list",
+      description: "List all active Playwright sessions",
+      inputSchema: z.toJSONSchema(newSessionInput),
+      execute: async (argumentsValue) => {
+        newSessionInput.parse(argumentsValue ?? {});
+        return browserManager.listSessions();
+      }
+    },
+    {
       name: "browser_navigate",
       description: "Navigate current session page to a target URL",
       inputSchema: z.toJSONSchema(navigateInput),

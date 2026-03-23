@@ -42,4 +42,8 @@ export class SessionStore {
     const now = Date.now();
     return Array.from(this.sessions.values()).filter((session) => now - session.updatedAt > ttlMs);
   }
+
+  listSessions(): SessionRecord[] {
+    return Array.from(this.sessions.values());
+  }
 }

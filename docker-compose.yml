@@ -1,0 +1,21 @@
+services:
+  playwright-mcp:
+    build: .
+    image: playwright-mcp:latest
+    restart: unless-stopped
+    environment:
+      - PORT=3000
+      - PLAYWRIGHT_HEADLESS=true
+      - PUBLIC_BASE_URL=http://localhost:3000
+      # add any other envs from .env or .env.example
+    ports:
+      - "53000:3000"
+    volumes:
+      - ./screenshots:/usr/src/app/screenshots
+      - ./scripts:/usr/src/app/scripts
+      - ./config:/usr/src/app/config
+    healthcheck:
+      test: ["CMD-SHELL","curl -f http://localhost:3000/mcp || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3

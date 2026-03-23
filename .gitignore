@@ -4,3 +4,4 @@ dist
 playwright-report
 examples/*
 screenshots/*.png
+scripts/*

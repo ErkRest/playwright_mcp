@@ -7,6 +7,10 @@ const configSchema = z.object({
     .string()
     .optional()
     .transform((value) => value !== "false"),
+  ALLOW_FILE_URLS: z
+    .string()
+    .optional()
+    .transform((value) => value === "true"),
   ALLOWED_HOSTS: z.string().optional(),
   SESSION_TTL_MS: z.coerce.number().int().positive().default(15 * 60 * 1000),
   SCREENSHOT_TTL_MS: z.coerce.number().int().positive().default(15 * 60 * 1000),
@@ -23,6 +27,7 @@ const allowedHosts = parsed.ALLOWED_HOSTS
 export const config = {
   port: parsed.PORT,
   headless: parsed.PLAYWRIGHT_HEADLESS,
+  allowFileUrls: parsed.ALLOW_FILE_URLS,
   allowedHosts,
   sessionTtlMs: parsed.SESSION_TTL_MS,
   screenshotTtlMs: parsed.SCREENSHOT_TTL_MS,

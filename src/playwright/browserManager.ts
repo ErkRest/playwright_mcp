@@ -30,8 +30,16 @@ const ensureAllowedUrl = (url: string): void => {
     throw new AppError("Invalid URL", "INVALID_URL", 400);
   }
 
-  if (!["http:", "https:"].includes(target.protocol)) {
+  const allowedProtocols = config.allowFileUrls
+    ? ["http:", "https:", "file:"]
+    : ["http:", "https:"];
+
+  if (!allowedProtocols.includes(target.protocol)) {
     throw new AppError("Only http/https URLs are allowed", "INVALID_PROTOCOL", 400);
+  }
+
+  if (target.protocol === "file:") {
+    return;
   }
 
   if (target.hostname === "localhost" || target.hostname === "127.0.0.1") {

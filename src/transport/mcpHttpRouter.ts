@@ -1,5 +1,6 @@
 import Router from "@koa/router";
-import { createReadStream } from "fs";
+import { createReadStream, existsSync } from "fs";
+import path from "path";
 import { z } from "zod";
 import { McpServer } from "../mcp/server";
 import { BrowserManager } from "../playwright/browserManager";
@@ -18,6 +19,19 @@ export const createMcpHttpRouter = (
   browserManager: BrowserManager
 ): Router => {
   const router = new Router();
+
+  router.get("/tools/bet-request-builder", async (ctx) => {
+    const filePath = path.resolve(process.cwd(), "examples", "bet-request-builder.html");
+    if (!existsSync(filePath)) {
+      ctx.status = 404;
+      ctx.body = { error: "bet-request-builder.html not found" };
+      return;
+    }
+
+    ctx.status = 200;
+    ctx.type = "text/html; charset=utf-8";
+    ctx.body = createReadStream(filePath);
+  });
 
   router.get("/mcp/screenshot/:id", async (ctx) => {
     const id = ctx.params.id;

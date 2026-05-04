@@ -1,8 +1,15 @@
 {
   "servers": {
     "playwright-mcp-http-proxy": {
-      "type": "http",
-      "url": "http://localhost:3000/mcp"
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "dist/proxy/mcpStdioHttpProxy.js"
+      ],
+      "env": {
+        "MCP_HTTP_URL": "http://localhost:3000/mcp",
+        "MCP_PROXY_TIMEOUT_MS": "30000"
+      }
     }
   }
 }

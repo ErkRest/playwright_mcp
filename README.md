@@ -54,6 +54,9 @@ npm run dev
 
 Screenshot 下載位址：`http://localhost:3000/mcp/screenshot/{fileId}`
 
+下注測試請求產生器：`http://localhost:3000/tools/bet-request-builder`
+（可快速組出輪詢/下注草稿 JSON 與 cURL）
+
 ## VS Code MCP（stdio 代理轉發）
 
 若你的 VS Code MCP 客戶端只支援 `stdio`，可使用本專案內建代理：
@@ -88,6 +91,7 @@ Screenshot 下載位址：`http://localhost:3000/mcp/screenshot/{fileId}`
 
 - `PORT`：服務埠號（預設 `3000`）
 - `PLAYWRIGHT_HEADLESS`：`false` 可開啟有頭模式（預設 headless）
+- `ALLOW_FILE_URLS`：是否允許 `browser_navigate` 使用 `file://`（預設 `false`）
 - `ALLOWED_HOSTS`：允許的網域清單（逗號分隔，例如 `example.com,docs.example.com`）
 - `SESSION_TTL_MS`：閒置 session 清理時間（預設 15 分鐘）
 - `SCREENSHOT_TTL_MS`：screenshot 暫存清理時間（預設 15 分鐘）
@@ -106,5 +110,6 @@ npm run dev
 ## 安全預設
 
 - 僅允許 `http/https`
+- 預設不允許 `file://`（可用 `ALLOW_FILE_URLS=true` 開啟）
 - 預設封鎖 `localhost`、`127.0.0.1`
 - 可透過 `ALLOWED_HOSTS` 啟用 allowlist
